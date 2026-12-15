@@ -1,0 +1,134 @@
+
+{
+    "manifest_version": 3,
+    "name": "O.P.H",
+    "version": "1.0.0",
+    "description": "Collecting order prices from external sites",
+
+    "permissions": [
+        "storage",
+        "alarms",
+        "tabs",
+        "webNavigation",
+        "scripting"
+    ],
+
+    "host_permissions": [
+        "https://aim.market/*",
+        "https://app.lis-skins.com/api/v2/sell-skins/inventory",
+        "https://csboard.com/ru/sell",
+        "https://api.skins.com/secure/user/inventory",
+        "https://tradeit.gg/api/v2/inventory/my/data",
+        "https://avan.market/v1/api/users/inventory",
+        "https://moon.market/*",
+        "https://csfloat.com/api/v1/me/inventory",
+        "https://api.skin.place/api/market/instant/inventory",
+        "https://skinswap.com/*",
+        "https://skinout.gg/*",
+        "https://cs.money/*",
+        "https://gg.skin/*",
+        "https://cs.trade/*",
+        "https://pirateswap.com/*",
+        "https://skinsmonkey.com/api/inventory/user",
+        "https://api.skinflow.gg/me/inv",
+        "https://sellyourskins.com/backend/user/load-inventory",
+        "https://skinsell.gg/api/store/sell/inventory",
+        "https://api.white.market/graphql/api",
+        "https://swap.gg/api/inventory/user",
+        "https://shadowpay.com/ru/sell#instant",
+        "https://skinpay.com/api",
+        "https://api.skin.place/api/market/inventory-review/inventory",
+        "https://cashed.gg/api/steam/inventory",
+        "https://cs2trade.xyz/*",
+        "https://rustskins.com/graphql",
+        "https://gaben.market/api/account/inventory",
+        "https://waxpeer.com/api/inventory",
+        "https://lis-skins.com/",
+        "https://market.csgo.com/ru/skinpay"
+
+
+    ],
+
+    "background": {
+        "service_worker": "background/background.js",
+        "type": "module"
+    },
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://aim.market/*",
+                "https://lis-skins.com/*",
+                "https://csboard.com/*",
+                "https://skins.com/*",
+                "https://tradeit.gg/*",
+                "https://avan.market/*",
+                "https://moon.market/*",
+                "https://csfloat.com/*",
+                "https://skin.place/*",
+                "https://skinswap.com/*",
+                "https://skinout.gg/*",
+                "https://cs.money/*",
+                "https://gg.skin/*",
+                "https://cs.trade/*",
+                "https://pirateswap.com/*",
+                "https://skinsmonkey.com/*",
+                "https://skinflow.gg/*",
+                "https://sellyourskins.com/*",
+                "https://skinsell.gg/*",
+                "https://white.market/*",
+                "https://swap.gg/*",
+                "https://shadowpay.com/*",
+                "https://market.csgo.com/*",
+                "https://cashed.gg/*",
+                "https://rustskins.com/*",
+                "https://gaben.market/*",
+                "https://waxpeer.com/*"
+            ],
+            "js": [
+                "inject.js"
+            ],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+         "matches": [
+                "https://aim.market/*",
+                "https://lis-skins.com/*",
+                "https://csboard.com/*",
+                "https://skins.com/*",
+                "https://tradeit.gg/*",
+                "https://avan.market/*",
+                "https://moon.market/*",
+                "https://csfloat.com/*",
+                "https://skin.place/*",
+                "https://skinswap.com/*",
+                "https://skinout.gg/*",
+                "https://cs.money/*",
+                "https://gg.skin/*",
+                "https://cs.trade/*",
+                "https://pirateswap.com/*",
+                "https://skinsmonkey.com/*",
+                "https://skinflow.gg/*",
+                "https://sellyourskins.com/*",
+                "https://skinsell.gg/*",
+                "https://white.market/*",
+                "https://swap.gg/*",
+                "https://shadowpay.com/*",
+                "https://market.csgo.com/*",
+                "https://cashed.gg/*",
+                "https://rustskins.com/*",
+                "https://gaben.market/*",
+                "https://waxpeer.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "action" : {
+        "default_popup" : "popup/popup.html"
+       
+    }
+}

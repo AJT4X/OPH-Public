@@ -1,0 +1,86 @@
+:root{
+ --back: rgb(22, 32, 44);
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+    width: 150px;
+    height: 350px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-top: 5px;
+    gap:10px;
+}
+#imageSite:hover{
+    transform: scale(1.08);
+}
+#imageSite{
+    width: 30px;
+}
+#mainDiv{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    bottom: 10px;
+}
+#setCode{
+    display: flex;
+    flex-direction: column;
+}
+span{
+    color:white;
+    font-size: 20px;
+}
+#helpDiv{
+    display: flex;
+    display: grid;
+    grid-column: 3;
+}
+.configButtons{
+    color: white;
+    background-color: --var(back);
+    border: 1px solid blue;
+    border-radius: 15px;
+    cursor: pointer;
+}
+.configButtons:hover{
+    background-color: blue;
+}
+#divTextConfig{
+    width: 95%;
+    height: 400px;
+    overflow: auto;
+    background: #1e1e1e;
+    padding: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+#divTextConfig pre {
+    white-space: pre;
+    margin: 0;
+    color: #ddd;
+}
+#spanInfo{
+    font-size: 10px;
+}
+#divTextConfig{
+    flex:1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+#divTextConfig::-webkit-scrollbar-track{
+    background: rgb(78, 78, 78);
+    border-radius: 10px;
+}
+#divTextConfig::-webkit-scrollbar{
+    width: 6px;
+}
+#divTextConfig::-webkit-scrollbar-thumb:hover{
+    background: grey;
+}
+#divTextConfig::-webkit-scrollbar-thumb{
+    background: black;
+}
